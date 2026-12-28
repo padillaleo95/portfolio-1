@@ -1,1 +1,39 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landscape — Leonardo Padilla</title><body style="background:#f5f2ec;color:#262522;font-family:Georgia,serif;padding:8vw"><a href="index.html">← Back to portfolio</a><h1>Landscape</h1><p>This collection is coming soon.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landscape — Leonardo Padilla Photography</title>
+<meta name="description" content="Landscape photography by Leonardo Padilla.">
+<style>
+:root{--paper:#f5f2ec;--ink:#262522;--muted:#77736c;--line:#dcd7ce;--gutter:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1600px;margin:0 auto;padding:0 4.2vw}
+header{padding:34px 0 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px}
+.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:.01em}.brand span{color:var(--muted);font-style:italic;font-size:17px}
+nav{display:flex;gap:27px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#59564f}nav a:hover,.collection-nav a:hover{color:#9a5e42}
+.intro{padding:56px 0 28px}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}h1{font:normal clamp(36px,5vw,66px)/1.05 Georgia,serif;margin:13px 0 12px}.intro p{font:15px/1.6 Georgia,serif;color:#77736c;margin:0;max-width:520px}
+.collection-nav{display:flex;gap:25px;flex-wrap:wrap;padding:22px 0 28px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.collection-nav a.active{border-bottom:1px solid var(--ink);padding-bottom:7px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:8px;gap:var(--gutter);align-items:start;padding-bottom:80px}.tile{margin:0;overflow:hidden;cursor:zoom-in;background:#e9e5de;position:relative}.tile img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.tile:hover img{transform:scale(1.025)}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:12px Georgia,serif}
+.lightbox{position:fixed;inset:0;background:rgba(20,20,19,.94);display:none;align-items:center;justify-content:center;padding:5vh 5vw;z-index:5;cursor:zoom-out}.lightbox.open{display:flex}.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}.close{position:absolute;top:22px;right:28px;color:#fff;font-size:30px;font-weight:200}
+@media(max-width:950px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:16px}}
+@media(max-width:650px){.wrap{padding:0 18px}header{align-items:flex-start;flex-direction:column;padding:25px 0 20px}.brand{font-size:20px}nav{flex-wrap:wrap;gap:14px 20px;font-size:10px}.intro{padding:40px 0 22px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;grid-auto-rows:6px}.collection-nav{gap:18px;font-size:10px}footer{flex-direction:column}}
+</style></head>
+<body><div class="wrap">
+<header><a class="brand" href="index.html">Leonardo Padilla <span>· Photography</span></a><nav><a href="#collections">Collections</a><a href="top-picks.html">Top Picks</a><a href="#about">About</a><a href="mailto:padillaleo95@gmail.com">Contact</a></nav></header>
+<section class="intro"><div class="eyebrow">Selected work · 2024—2026</div><h1>Landscape</h1><p>Quiet horizons, open roads, and natural light across the places in between.</p></section>
+<div class="collection-nav" id="collections"><a href="index.html">Automotive</a><a class="active" href="landscape.html">Landscape</a><a href="portraits.html">Portraits</a><a href="top-picks.html">Top Picks</a></div>
+<main class="gallery" id="gallery" aria-label="Landscape photography gallery"></main>
+<section id="about" style="padding:34px 0 60px;border-top:1px solid var(--line);max-width:620px"><div class="eyebrow">About</div><h2 style="font:normal 30px Georgia,serif;margin:12px 0">Leonardo Padilla</h2><p style="font:15px/1.7 Georgia,serif;color:var(--muted)">Photographer focused on capturing character, atmosphere, and detail. For inquiries and opportunities, please get in touch.</p></section>
+<footer><span>© 2026 Leonardo Padilla</span><span>Photography portfolio</span></footer></div>
+<div class="lightbox" id="lightbox"><span class="close">×</span><img alt=""></div>
+<script>
+const photos = [
+      { src: "images/DSC00835.jpg", alt: "Landscape photograph by Leonardo Padilla" },
+      { src: "images/Untitled-2.jpg", alt: "Landscape photograph by Leonardo Padilla" },
+      { src: "images/Untitled-8.jpg", alt: "Landscape photograph by Leonardo Padilla" },
+    ];
+const gallery=document.getElementById('gallery');
+photos.forEach(photo=>{const figure=document.createElement('figure');figure.className='tile';const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.loading='lazy';img.addEventListener('load',()=>{const rowHeight=parseInt(getComputedStyle(gallery).gridAutoRows);const gap=parseInt(getComputedStyle(gallery).rowGap);const span=Math.ceil((img.getBoundingClientRect().height+gap)/(rowHeight+gap));figure.style.gridRowEnd=`span ${span}`;});figure.appendChild(img);gallery.appendChild(figure);figure.addEventListener('click',()=>{const box=document.getElementById('lightbox');box.querySelector('img').src=photo.src;box.querySelector('img').alt=photo.alt;box.classList.add('open');});});
+const box=document.getElementById('lightbox');box.addEventListener('click',()=>box.classList.remove('open'));
+</script></body></html>
