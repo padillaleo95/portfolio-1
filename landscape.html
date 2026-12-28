@@ -32,6 +32,8 @@ const photos = [
       { src: "images/DSC00835.jpg", alt: "Landscape photograph by Leonardo Padilla" },
       { src: "images/Untitled-2.jpg", alt: "Landscape photograph by Leonardo Padilla" },
       { src: "images/Untitled-8.jpg", alt: "Landscape photograph by Leonardo Padilla" },
+            { src: "images/YOUR-FILENAME.jpg", alt: "Landscape photograph by Leonardo Padilla" },
+
     ];
 const gallery=document.getElementById('gallery');
 photos.forEach(photo=>{const figure=document.createElement('figure');figure.className='tile';const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.loading='lazy';img.addEventListener('load',()=>{const rowHeight=parseInt(getComputedStyle(gallery).gridAutoRows);const gap=parseInt(getComputedStyle(gallery).rowGap);const span=Math.ceil((img.getBoundingClientRect().height+gap)/(rowHeight+gap));figure.style.gridRowEnd=`span ${span}`;});figure.appendChild(img);gallery.appendChild(figure);figure.addEventListener('click',()=>{const box=document.getElementById('lightbox');box.querySelector('img').src=photo.src;box.querySelector('img').alt=photo.alt;box.classList.add('open');});});
